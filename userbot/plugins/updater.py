@@ -200,15 +200,14 @@ async def deploy(event, repo, ups_rem, ac_br, txt):
     command=("update", plugin_category),
     info={
         "header": "To update userbot.",
-        "description": "I recommend you to do update deploy atlest once a week.",
+        "description": "Check for updates and apply them with update now. Restart or redeploy from your hosting dashboard if required.",
         "options": {
             "now": "Will update bot but requirements doesnt update.",
-            "deploy": "Bot will update completly with requirements also.",
+            "deploy": "Automatic deployment is disabled; use your hosting provider dashboard.",
         },
         "usage": [
             "{tr}update",
             "{tr}update now",
-            "{tr}update deploy",
         ],
     },
 )
