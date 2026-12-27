@@ -40,13 +40,17 @@ except Exception as e:
     sys.exit()
 
 
-catub.tgbot = tgbot = CatUserBotClient(
-    session="CatTgbot",
-    api_id=Config.APP_ID,
-    api_hash=Config.API_HASH,
-    loop=loop,
-    app_version=__version__,
-    connection=ConnectionTcpAbridged,
-    auto_reconnect=True,
-    connection_retries=None,
-).start(bot_token=Config.TG_BOT_TOKEN)
+if Config.TG_BOT_TOKEN:
+    catub.tgbot = tgbot = CatUserBotClient(
+        session="CatTgbot",
+        api_id=Config.APP_ID,
+        api_hash=Config.API_HASH,
+        loop=loop,
+        app_version=__version__,
+        connection=ConnectionTcpAbridged,
+        auto_reconnect=True,
+        connection_retries=None,
+    ).start(bot_token=Config.TG_BOT_TOKEN)
+else:
+    catub.tgbot = tgbot = None
+    print("Bot token missing - skipping bot login for local testing.")

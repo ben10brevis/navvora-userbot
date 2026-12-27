@@ -105,3 +105,11 @@ config.py
 # mypy
 .mypy_cache/
 *.bak
+
+# Navvora local development files
+*.session
+*.session-journal
+*.db
+requirements-original.txt
+requirements-test.txt
+userbot/cache/ytsearch.json
